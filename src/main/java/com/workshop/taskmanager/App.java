@@ -7,6 +7,8 @@ import com.workshop.taskmanager.repository.TaskRepository;
 import com.workshop.taskmanager.service.TaskService;
 import io.javalin.Javalin;
 import io.javalin.json.JavalinJackson;
+import io.javalin.openapi.plugin.OpenApiPlugin;
+import io.javalin.openapi.plugin.swagger.SwaggerPlugin;
 
 public class App {
 
@@ -20,6 +22,17 @@ public class App {
                 mapper.registerModule(new JavaTimeModule());
                 mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
             }));
+
+            config.registerPlugin(new OpenApiPlugin(openApiConfig ->
+                openApiConfig.withDefinitionConfiguration((version, definition) ->
+                    definition.withInfo(info -> {
+                        info.setTitle("Task Manager API");
+                        info.setVersion("1.0.0");
+                        info.setDescription("A simple task management REST API");
+                    })
+                )
+            ));
+            config.registerPlugin(new SwaggerPlugin());
         });
 
         // Task CRUD endpoints

@@ -27,6 +27,11 @@ dependencies {
     // SLF4J — logging (required by Javalin)
     implementation("org.slf4j:slf4j-simple:2.0.16")
 
+    // OpenAPI + Swagger UI
+    implementation("io.javalin.community.openapi:javalin-openapi-plugin:6.4.0")
+    implementation("io.javalin.community.openapi:javalin-swagger-plugin:6.4.0")
+    annotationProcessor("io.javalin.community.openapi:openapi-annotation-processor:6.4.0")
+
     // Javalin test tools
     testImplementation("io.javalin:javalin-testtools:6.4.0")
 
